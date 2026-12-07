@@ -185,7 +185,7 @@ SCH_PrintColor=0
 SCH_ShowNoErc=-1
 SCH_ShowParameter=-1
 SCH_ShowProbes=-1
-OutputFileName=PCB_Project1.PrjPCB=D:\контроллер привода дверей CDD1.0\плата ver.5\PCB_Project1.pdf
+OutputFileName=PCB_Project1.PrjPCB=D:\PCB_Project1.pdf
 SCH_ExpandLogicalToPhysical=-1
 SCH_VariantName=[No Variations]
 SCH_ExpandComponentDesignators=-1
@@ -364,7 +364,7 @@ OutputDefault3=0
 PageOptions3=Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-4|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9
 OutputType4=Schematic Print
 OutputName4=Schematic Prints
-OutputDocumentPath4=D:\PMSM 50\Плата ver2\Sheet1.SchDoc
+OutputDocumentPath4=D:\Sheet1.SchDoc
 OutputVariantName4=
 OutputDefault4=0
 PageOptions4=Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.00|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-4|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9
@@ -446,7 +446,7 @@ Configuration2_Name2=OutputConfigurationParameter1
 Configuration2_Item2=Record=PickPlaceView|Units=Metric|GenerateCSVFormat=True|GenerateTextFormat=True|ShowUnits=False|Separator=.|ExcludeFilterParam=False|IncludeVariations=False|IncludeStandardNoBOM=False|Filter= |FilterActive=False|YFlip=False|Column#1=Name:Designator,Fixed:True,Metric:False,Visible:True,Sort:None,Position:0|Column#2=Name:Comment,Fixed:True,Metric:False,Visible:False,Sort:None,Position:1|Column#3=Name:Layer,Fixed:True,Metric:False,Visible:True,Sort:None,Position:2|Column#4=Name:Footprint,Fixed:True,Metric:False,Visible:True,Sort:None,Position:3|Column#5=Name:Footprint Description,Fixed:True,Metric:False,Visible:False,Sort:None,Position:4|Column#6=Name:Center-X,Fixed:True,Metric:True,Visible:True,Sort:None,Position:5|Column#7=Name:Center-Y,Fixed:True,Metric:True,Visible:True,Sort:None,Position:6|Column#8=Name:Rotation,Fixed:True,Metric:False,Visible:True,Sort:None,Position:7|Column#9=Name:Description,Fixed:True,Metric:False,Visible:False,Sort:None,Position:8|Column#10=Name:ComponentKind,Fixed:True,Metric:False,Visible:False,Sort:None,Position:9|Column#11=Name:Height,Fixed:True,Metric:True,Visible:False,Sort:None,Position:10|Column#12=Name:Ref-X,Fixed:True,Metric:True,Visible:False,Sort:None,Position:11|Column#13=Name:Ref-Y,Fixed:True,Metric:True,Visible:False,Sort:None,Position:12|Column#14=Name:Pad-X,Fixed:True,Metric:True,Visible:False,Sort:None,Position:13|Column#15=Name:Pad-Y,Fixed:True,Metric:True,Visible:False,Sort:None,Position:14|Column#16=Name:Variation,Fixed:True,Metric:False,Visible:False,Sort:None,Position:15|Column#17=Name:Published,Fixed:False,Metric:False,Visible:False,Sort:None,Position:25|Column#18=Name:LatestRevisionDate,Fixed:False,Metric:False,Visible:False,Sort:None,Position:19|Column#19=Name:PackageReference,Fixed:False,Metric:False,Visible:False,Sort:None,Position:24|Column#20=Name:Distrubutor,Fixed:False,Metric:False,Visible:False,Sort:None,Position:17|Column#21=Name:Publisher,Fixed:False,Metric:False,Visible:False,Sort:None,Position:26|Column#22=Name:Order Number,Fixed:False,Metric:False,Visible:False,Sort:None,Position:21|Column#23=Name:PackageDescription,Fixed:False,Metric:False,Visible:False,Sort:None,Position:23|Column#24=Name:FPC Ribbon 0.3mm,Fixed:False,Metric:False,Visible:False,Sort:None,Position:18|Column#25=Name:LatestRevisionNote,Fixed:False,Metric:False,Visible:False,Sort:None,Position:20|Column#26=Name:Distributor,Fixed:False,Metric:False,Visible:False,Sort:None,Position:16|Column#27=Name:Package,Fixed:False,Metric:False,Visible:False,Sort:None,Position:22|Column#28=Name:Value,Fixed:False,Metric:False,Visible:True,Sort:None,Position:27|DocumentPath=D:\rozum-emb\Servo motors\Controller\G6\PCB RD50-G6\v1.0.0\Sources\RD50.PcbDoc
 OutputType3=Assembly
 OutputName3=Assembly Drawings
-OutputDocumentPath3=D:\PMSM 50\Плата ver3\PCB1.PcbDoc
+OutputDocumentPath3=D:\PCB1.PcbDoc
 OutputVariantName3=[No Variations]
 OutputDefault3=0
 PageOptions3=Record=PageOptions|CenterHorizontal=True|CenterVertical=True|PrintScale=1.27|XCorrection=1.00|YCorrection=1.00|PrintKind=1|BorderSize=5000000|LeftOffset=0|BottomOffset=0|Orientation=2|PaperLength=1000|PaperWidth=1000|Scale=100|PaperSource=7|PrintQuality=-4|MediaType=1|DitherType=10|PrintScaleMode=1|PaperKind=A4|PaperIndex=9

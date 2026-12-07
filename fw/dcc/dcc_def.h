@@ -40,3 +40,17 @@
 #define DCC_DECODE_MAX (12 + 9 * DCC_MAX_BYTES + 1 + 1)
 
 #define PREAMBLE_LEN_MIN 12
+
+#define DCC_CMD_DECODER_CONSIST_CTRL (0 << 5)
+#define DCC_CMD_ADV (1 << 5)
+#define DCC_CMD_SPEED_DIR_REV (2 << 5)
+#define DCC_CMD_SPEED_DIR_FWD (3 << 5)
+#define DCC_CMD_FGRP_1 (4 << 5)
+#define DCC_CMD_FGRP_2 (5 << 5)
+#define DCC_CMD_FEAT_EXP (6 << 5)
+#define DCC_CMD_CV (7 << 5)
+
+#define CV_OP_RD_4B 0
+#define CV_OP_RD_1B 1
+#define CV_OP_WR_1b 2
+#define CV_OP_WR_1B 3

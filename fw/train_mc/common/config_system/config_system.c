@@ -114,7 +114,7 @@ config_sts_t config_write_storage(void)
 			if(sts) return sts;
 		}
 
-		sts = flush_data_calc_crc(0, count_zeros, false);
+		sts = flush_data_calc_crc(NULL, count_zeros, false);
 		if(sts) return sts;
 
 		uint32_t crc32_val = crc32_end(flush_buffer, flush_buffer_size);
@@ -241,7 +241,7 @@ config_sts_t config_write_storage(void)
 			if(sts) return sts;
 		}
 
-		sts = flush_data_calc_crc(0, count_zeros, false);
+		sts = flush_data_calc_crc(NULL, count_zeros, false);
 		if(sts) return sts;
 
 		uint32_t crc32_val = crc32_end(flush_buffer, flush_buffer_size);
@@ -299,7 +299,7 @@ static config_sts_t parse_data(const uint32_t offset_data, const uint8_t *data, 
 			if(parser.offset_entry_data + parser.length_data == offset_data + i + 1) // entry is ready!
 			{
 				parser.sts = PROCESS_FINISH;
-				if(find_entry(&parser, parser.offset_entry_data) == false) config_entry_not_found_callback(parser.name_buffer, parser.offset_entry_data, parser.length_size);
+				if(find_entry(&parser, parser.offset_entry_data) == false) config_entry_not_found_callback(parser.name_buffer, parser.offset_entry_data, parser.length_data);
 				memset(&parser, 0, sizeof(parser));
 			}
 			break;
@@ -329,7 +329,7 @@ config_sts_t config_validate(void)
 	const uint32_t end_data = 4 + size_config;
 
 	if(size_config < (8) /* minimal data */ ||
-	   size_config > 4 + CFG_SIZE + 4 ||
+	   size_config > CFG_SIZE - 8 ||
 	   (size_config & 0x03U) /* not the multiple of 4 */) return CONFIG_STS_WRONG_SIZE_CONFIG;
 
 	uint32_t crc_calc = 0;

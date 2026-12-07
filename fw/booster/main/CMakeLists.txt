@@ -9,6 +9,7 @@ set(srcs
     "drive/dcc_hw.c"
     "../../dcc/dcc_decoder.c"
     "../../dcc/dcc_coder.c"
+    "../../dcc/railcom_decoder.c"
     "drive/hl_irq.S"
     "led/led_drv.c"
     "led/led_drv_samples.c"

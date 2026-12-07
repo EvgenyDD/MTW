@@ -127,7 +127,20 @@ IGNORE_CLEAR_TAIL:
     addi    RA, RA, 1
     slli    RA, RA, 1
     add     RA, R_ARRAY, RA
-    l16ui   RB, RA, 0
+    l16ui   RB, RA, 0 # RB contains frame type
+
+    // if (polar == DCC_POLAR_CUTOUT) { cutout_it++; LVL0=0; LVL1=0; }
+    movi    RA, 2
+    bne     RB, RA, .NOT_CUTOUT
+    movi    RA, cutout_it
+    memw
+    l8ui    RC, RA, 0
+    addi.n  RC, RC, 1
+    s8i     RC, RA, 0
+    pin_l    (LVL0_BITMASK)
+    pin_l    (LVL1_BITMASK)
+    J .PIN_OP_END
+.NOT_CUTOUT:
 
     movi    RA, 1
     bne     RB, RA, .CLR_P0

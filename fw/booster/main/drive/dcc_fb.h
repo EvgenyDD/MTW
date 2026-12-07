@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 void dcc_dc_cb_init(void);
-
-uint32_t dcc_dc_cb_get_rx(void);
+void dcc_fb_poll(void);
 
 #endif // DCC_FB_H__

@@ -1,6 +1,7 @@
 #include "console.h"
 #include "dcc.h"
 #include "debounce.h"
+#include "drive/dcc_fb.h"
 #include "driver/gpio.h"
 #include "driver/gptimer.h"
 #include "esp_log.h"
@@ -78,6 +79,7 @@ void app_main(void)
 		wifi_poll(diff_ms);
 		ina226_poll(diff_ms);
 		safety_poll(diff_ms);
+		dcc_fb_poll();
 
 		if(flashing) safety_drive_enable(false);
 

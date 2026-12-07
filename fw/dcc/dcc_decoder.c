@@ -60,6 +60,7 @@ static void check_pkt(uint8_t bit)
 		}
 		else
 		{
+			dcc_stat.err_preamble_short++;
 			discard_pkt();
 		}
 		if(p.cnt_1 >= PREAMBLE_LEN_MIN)
@@ -101,10 +102,12 @@ static void check_pkt(uint8_t bit)
 
 				if(cs == p.payload[p.payload_cnt - 1])
 				{
+					dcc_stat.pkt_rx++;
 					parse_pkt(p.payload, p.payload_cnt - 1);
 				}
 				else
 				{
+					dcc_stat.err_crc++;
 					PRINTF("{WRONG CRC! %x %x}", cs, p.payload[p.payload_cnt - 1]);
 				}
 			}
@@ -120,9 +123,14 @@ static void check_pkt(uint8_t bit)
 			PRINTF("^");
 			p.cnt_data_byte_bits = 0;
 			p.ph = PH_WAIT_SEPARATOR_IN_DATA;
-			p.payload[p.payload_cnt++] = p.data_byte;
-			if(p.payload_cnt >= DCC_MAX_BYTES) // discard long packet
+
+			if(p.payload_cnt < DCC_MAX_BYTES)
 			{
+				p.payload[p.payload_cnt++] = p.data_byte;
+			}
+			else
+			{
+				dcc_stat.err_ovf_len++;
 				PRINTF("~");
 				discard_pkt();
 			}
@@ -154,10 +162,36 @@ static void parse_pkt(const uint8_t *data, uint32_t len)
 		PRINTF("pkt[x%x]", CCC);
 		switch(CCC)
 		{
-		case 0x0: // Decoder and Consist Control Instruction
+		case DCC_CMD_DECODER_CONSIST_CTRL: // Decoder and Consist Control Instruction
+			if((data[1] & (1 << 4)) == 0)  // decoder control
+			{
+				uint8_t TTT = (data[1] >> 1) & 0x7;
+				switch(TTT)
+				{
+				case 0:
+					dcc_dc_cb_decoder_ctrl_reset(data[1] & 1);
+					break;
+				case 5:
+					dcc_dc_cb_decoder_ctrl_set_adv_addr(data[1] & 1);
+					break;
+				case 7:
+					if(data[1] & 1) dcc_dc_cb_decoder_ctrl_ack_req();
+					break;
+				default: break;
+				}
+			}
+			else // consist control
+			{
+				if(len == 3)
+				{
+					uint8_t TTTT = data[1] & 0xF;
+					if(TTTT == 2) dcc_dc_cb_consist_ctrl(false, data[2]);
+					if(TTTT == 3) dcc_dc_cb_consist_ctrl(true, data[2]);
+				}
+			}
 			break;
 
-		case 0x20: // Advanced Operations Instruction
+		case DCC_CMD_ADV: // Advanced Operations Instruction
 		{
 			uint8_t GGGGG = data[1] & 0x1F;
 			switch(GGGGG)
@@ -182,17 +216,58 @@ static void parse_pkt(const uint8_t *data, uint32_t len)
 			break;
 		}
 
-		case 0x40: // Reverse
+		case DCC_CMD_SPEED_DIR_REV:
+		case DCC_CMD_SPEED_DIR_FWD:
 			if(len == 2)
 			{
-				dcc_dc_cb_spd28_rev(data[1] & 0x1F);
+				bool is_fwd = (CCC == DCC_CMD_SPEED_DIR_FWD);
+				uint8_t raw_spd = data[1] & 0x1F;
+
+				if(raw_spd == 0x10 || raw_spd == 0x11)
+				{
+					dcc_dc_cb_spd_28(1, is_fwd); // estop
+				}
+				else if((raw_spd & 0x0F) == 0)
+				{
+					dcc_dc_cb_spd_28(0, is_fwd); // stop
+				}
+				else
+				{
+					uint8_t C_bit = (raw_spd >> 4) & 0x01;
+					uint8_t high_bits = (raw_spd & 0x0F) << 1;
+					uint8_t linear_spd = (high_bits | C_bit) - 2;
+					dcc_dc_cb_spd_28(linear_spd, is_fwd);
+				}
 			}
 			break;
 
-		case 0x60: // Forward
-			if(len == 2)
+		case DCC_CMD_FGRP_1:
+			if(len == 2) dcc_dc_cb_cmd_func_grp1(data[1] & 0x1F);
+			break;
+
+		case DCC_CMD_FGRP_2:
+			if(len == 2) dcc_dc_cb_cmd_func_grp2(data[1] & 0x1F);
+			break;
+
+		case DCC_CMD_FEAT_EXP:
+			if(len >= 3) dcc_dc_cb_feat_expansion(data[1] & 0x1F, &data[2], len - 2);
+			break;
+
+		case DCC_CMD_CV:
+			if(len < 3) return;
+			uint8_t GG = (data[1] >> 2) & 0x3;
+			uint16_t cv_addr = ((data[1] & 0x3) << 8) | data[2];
+			switch(GG)
 			{
-				dcc_dc_cb_spd28_fwd(data[1] & 0x1F);
+			default:
+			case CV_OP_RD_1B: dcc_dc_cb_cmd_pom_rd_1byte(cv_addr); break;
+			case CV_OP_RD_4B: dcc_dc_cb_cmd_pom_rd_4byte(cv_addr); break;
+			case CV_OP_WR_1b:
+				if(len == 4) dcc_dc_cb_cmd_pom_wr_1bit(cv_addr, data[3] & 0x7, data[3] & (1 << 4));
+				break;
+			case CV_OP_WR_1B:
+				if(len == 4) dcc_dc_cb_cmd_pom_wr_1byte(cv_addr, data[3]);
+				break;
 			}
 			break;
 

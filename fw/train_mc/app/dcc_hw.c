@@ -1,8 +1,10 @@
 #include "dcc.h"
 #include "platform.h"
 
-static volatile uint8_t txBuffer[256] = "abcd";
-static volatile uint8_t text[16] = {"012"};
+cv_storage_t cvs = {0};
+dcc_stat_t dcc_stat = {0};
+
+static volatile uint8_t railcom_tx_buf[8] = {0};
 
 void dcc_hw_init(void)
 {
@@ -113,7 +115,7 @@ void dcc_hw_init(void)
 	DMA_InitTypeDef DMA_InitStructure;
 	DMA_InitStructure.DMA_Channel = DMA_Channel_4;
 	DMA_InitStructure.DMA_PeripheralBaseAddr = (uint32_t)&USART3->DR;
-	DMA_InitStructure.DMA_Memory0BaseAddr = (uint32_t)txBuffer;
+	DMA_InitStructure.DMA_Memory0BaseAddr = (uint32_t)railcom_tx_buf;
 	DMA_InitStructure.DMA_DIR = DMA_DIR_MemoryToPeripheral;
 	DMA_InitStructure.DMA_BufferSize = 1;
 	DMA_InitStructure.DMA_PeripheralInc = DMA_PeripheralInc_Disable;
@@ -142,7 +144,7 @@ void dcc_hw_init(void)
 	TIM_Cmd(TIM14, ENABLE);
 }
 
-static void trigger_send(uint8_t *data, uint16_t size)
+static void trigger_send(volatile uint8_t *data, uint16_t size)
 {
 	DMA_Cmd(DMA1_Stream3, DISABLE);
 	while(DMA_GetCmdStatus(DMA1_Stream3) == ENABLE)
@@ -224,11 +226,12 @@ void TIM3_IRQHandler(void)
 		if((GPIOC->IDR & (1 << 2)) == 0 &&
 		   (GPIOC->IDR & (1 << 3)) == 0)
 		{
-			// railcom
-			//  if(++text[0] > '9') text[0] = '0';
-			text[0]++;
-			trigger_send(text, 3);
-			// GPIOB->ODR ^= 1 << 3;
+			if(railcom_is_pending())
+			{
+				uint8_t sz = railcom_coder_app(railcom_tx_buf);
+				trigger_send(railcom_tx_buf, sz);
+				dcc_stat.rc.pkt_tx++;
+			}
 		}
 	}
 }

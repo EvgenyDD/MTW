@@ -47,7 +47,7 @@ void ui_poll(uint32_t diff_ms)
 		static uint8_t fm = 0;
 		if(++fm >= 3) fm = 0;
 		// dcc_cd_cmd_speed_128(0, 0, 0);
-		dcc_cd_cmd_analog_func(1, 0, fm);
+		dcc_cd_decoder_ctrl_ack_req(1);
 		add_op_cnt++;
 	}
 	if(btn[2].state == BTN_PRESS_SHOT)
@@ -100,10 +100,7 @@ void ui_poll(uint32_t diff_ms)
 			}
 		}
 
-		extern uint32_t g_proto_cnt[16];
 		extern float err_reg[16];
-		extern uint8_t last_ptrn[6];
-		extern uint8_t last_ptrn_p;
 
 		sh1107_string(0, H, F(font5x8), false, "E x%lx ", safety_get_error_latched());
 		sh1107_string(32, H, F(font5x8), dcc_is_enabled(), "%s ", dcc_is_enabled() ? "ON" : "OFF");
@@ -113,21 +110,21 @@ void ui_poll(uint32_t diff_ms)
 		sh1107_string(0, H - 8 * 3, F(font5x8), false, "Al %d %ld ", ina226_is_alert(), ina226_get_alert_count());
 
 		sh1107_string(0, H - 8 * 4, F(font5x8), false, "Snd %d ", add_op_cnt);
-		sh1107_string(0, H - 8 * 5, F(font5x8), false, "Rx %ld ", dcc_dc_cb_get_rx());
+		// sh1107_string(0, H - 8 * 5, F(font5x8), false, "Rx %ld ", dcc_dc_cb_get_rx());
 
-		sh1107_string(0, H - 8 * 6, F(font5x8), false, " %ld %.3f", g_proto_cnt[0], err_reg[0]);
-		sh1107_string(0, H - 8 * 7, F(font5x8), false, " %ld %.3f", g_proto_cnt[1], err_reg[1]);
-		sh1107_string(0, H - 8 * 8, F(font5x8), false, " %ld %.3f", g_proto_cnt[2], err_reg[2]);
-		sh1107_string(0, H - 8 * 9, F(font5x8), false, " %ld %.3f", g_proto_cnt[3], err_reg[3]);
+		// sh1107_string(0, H - 8 * 6, F(font5x8), false, " %ld %.3f", g_proto_cnt[0], err_reg[0]);
+		// sh1107_string(0, H - 8 * 7, F(font5x8), false, " %ld %.3f", g_proto_cnt[1], err_reg[1]);
+		// sh1107_string(0, H - 8 * 8, F(font5x8), false, " %ld %.3f", g_proto_cnt[2], err_reg[2]);
+		// sh1107_string(0, H - 8 * 9, F(font5x8), false, " %ld %.3f", g_proto_cnt[3], err_reg[3]);
 
-		uint8_t p = last_ptrn_p;
-		for(uint32_t i = 0; i < 6; i++)
-		{
-			// 	rx_buf[rx_ptr_head] = data[i];
-			// 	rx_ptr_head = (rx_ptr_head + 1) % RX_BUF_SZ;
-			sh1107_string(0, H - 81 - (6 * (5 - i)), F(font3x5), false, "x%x ", last_ptrn[p]);
-			p = (p + 1) % 6;
-		}
+		// uint8_t p = last_ptrn_p;
+		// for(uint32_t i = 0; i < 6; i++)
+		// {
+		// 	// 	rx_buf[rx_ptr_head] = data[i];
+		// 	// 	rx_ptr_head = (rx_ptr_head + 1) % RX_BUF_SZ;
+		// 	sh1107_string(0, H - 81 - (6 * (5 - i)), F(font3x5), false, "x%x ", last_ptrn[p]);
+		// 	p = (p + 1) % 6;
+		// }
 
 		sh1107_set_update_pending();
 	}

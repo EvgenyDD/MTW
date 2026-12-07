@@ -33,6 +33,8 @@
 
 extern void periph_module_enable(periph_module_t periph);
 
+dcc_stat_t dcc_stat = {0};
+
 static inline void dcc_tmr_config(void)
 {
 	periph_module_enable(PERIPH_TIMG0_MODULE);
@@ -53,6 +55,7 @@ static inline void dcc_tmr_config(void)
 }
 
 volatile uint8_t dcc_on = false;
+volatile uint8_t cutout_it = 0;
 
 volatile uint16_t dccq[2 * DCC_BUF_CNT] = {0}; // format: [ length{us}, type: 0=>+, 1=>-, other=>short ]
 
