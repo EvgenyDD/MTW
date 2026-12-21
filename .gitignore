@@ -10,3 +10,4 @@ History*
 *.7z
 build/*
 *.exe
+fw/junction/build/*
